@@ -35,6 +35,15 @@ STAGES = {
         "--only zs static recent_R1 random_R1 fixed_w1 dtr_m6 dtr_m8 recent_even*",
     ]),
     "bert": (True, ["python baseline_distilbert.py --parsed $P --out $O/distilbert --budgets 50 500 --seeds 0 1 2"]),
+    "ctrl_a": (True, [
+        "python controlled_llm.py --parsed $P --out $O/controlled_llm --no_4bit --scenarios sudden --seeds 0 1 2 3 4 --mults 2 8",
+        "python run_email_drift.py --parsed $P --out $O/trec_m2 --no_4bit --dtr_mult 2 --only dtr_m2 recent_even* randtrig* --seeds 0 1 2 3 4 5 6 7 8 9",
+    ]),
+    "ctrl_b": (True, [
+        "python verbalizer_check.py --parsed $P --out $O/verbalizer_check --models microsoft/Phi-3.5-mini-instruct Qwen/Qwen2.5-3B-Instruct --seeds 0 1 2",
+        "python controlled_llm.py --parsed $P --out $O/controlled_llm --no_4bit --scenarios recurring --seeds 0 1 2 3 4 --mults 2 8",
+    ]),
+
 }
 
 RUNNER = r'''import glob, os, shutil, subprocess, sys, time

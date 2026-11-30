@@ -1,0 +1,5 @@
+comparison,delta,lo,hi,p
+dtr_m2 vs recent_even9_m2,-0.177,-0.724,0.173,0.53
+dtr_m2 vs randtrig_m2,0.031,-0.419,0.373,0.92
+dtr_m2 vs static,0.901,-0.204,1.879,0.12
+dtr_m2 vs recent_R1,-0.074,-0.367,0.088,0.884

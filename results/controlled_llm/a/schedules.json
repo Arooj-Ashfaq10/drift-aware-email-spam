@@ -1,0 +1,187 @@
+{
+ "sudden_seed0": {
+  "zs": [],
+  "static": [],
+  "oracle": [
+   4
+  ],
+  "recent_R1": [
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11
+  ],
+  "dtr_m2": [
+   4
+  ],
+  "even_m2": [
+   7
+  ],
+  "randtrig_m2": [
+   3
+  ],
+  "dtr_m8": [
+   4
+  ],
+  "even_m8": [
+   7
+  ],
+  "randtrig_m8": [
+   3
+  ]
+ },
+ "sudden_seed1": {
+  "zs": [],
+  "static": [],
+  "oracle": [
+   4
+  ],
+  "recent_R1": [
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11
+  ],
+  "dtr_m2": [
+   4
+  ],
+  "even_m2": [
+   7
+  ],
+  "randtrig_m2": [
+   6
+  ],
+  "dtr_m8": [
+   4
+  ],
+  "even_m8": [
+   7
+  ],
+  "randtrig_m8": [
+   6
+  ]
+ },
+ "sudden_seed2": {
+  "zs": [],
+  "static": [],
+  "oracle": [
+   4
+  ],
+  "recent_R1": [
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11
+  ],
+  "dtr_m2": [
+   4
+  ],
+  "even_m2": [
+   7
+  ],
+  "randtrig_m2": [
+   11
+  ],
+  "dtr_m8": [
+   4
+  ],
+  "even_m8": [
+   7
+  ],
+  "randtrig_m8": [
+   11
+  ]
+ },
+ "sudden_seed3": {
+  "zs": [],
+  "static": [],
+  "oracle": [
+   4
+  ],
+  "recent_R1": [
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11
+  ],
+  "dtr_m2": [
+   4
+  ],
+  "even_m2": [
+   7
+  ],
+  "randtrig_m2": [
+   5
+  ],
+  "dtr_m8": [
+   4
+  ],
+  "even_m8": [
+   7
+  ],
+  "randtrig_m8": [
+   5
+  ]
+ },
+ "sudden_seed4": {
+  "zs": [],
+  "static": [],
+  "oracle": [
+   4
+  ],
+  "recent_R1": [
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11
+  ],
+  "dtr_m2": [
+   4
+  ],
+  "even_m2": [
+   7
+  ],
+  "randtrig_m2": [
+   6
+  ],
+  "dtr_m8": [
+   4
+  ],
+  "even_m8": [
+   7
+  ],
+  "randtrig_m8": [
+   6
+  ]
+ }
+}

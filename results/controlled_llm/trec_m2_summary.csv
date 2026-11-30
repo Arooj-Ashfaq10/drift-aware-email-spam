@@ -1,0 +1,8 @@
+policy,seeds,roca,sd
+static,10,5.69,0.77
+dtr_m8,10,5.79,1.26
+dtr_m6,10,5.9,0.78
+recent_R1,10,6.66,0.81
+dtr_m2,10,6.59,0.85
+recent_even9_m2,10,6.76,1.0
+randtrig_m2,10,6.56,0.58

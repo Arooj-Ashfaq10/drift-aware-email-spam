@@ -1,6 +1,7 @@
 """Step 8 (CPU, comment 49): two-stage filter from saved predictions. A cheap classifier (clf_static_b50, 50 Week-0 labels)
-decides the emails it is confident about; only the least confident fraction q goes to the frozen LLM (static prompt,
-6 demonstrations drawn from the same Week-0 labels, so 50 labels in total). Both thresholds (Youden) and the
+decides the emails it is confident about; only the least confident fraction q goes to the frozen LLM (static prompt;
+its 6 demonstrations and the 50 classifier labels are drawn independently from the labelled Week-0 pool, so at most
+56 labels in total). Both thresholds (Youden) and the
 confidence band are set on Week 0 only; results are on Weeks 1-11, per seed (seed s of the LLM paired with seed s
 of the classifier), then averaged.
 

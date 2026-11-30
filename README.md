@@ -1,6 +1,6 @@
-# Drift-Triggered Demonstration Refresh (DTDR) for few-shot LLM spam filtering
+# When does refreshing demonstrations pay off? Drift-triggered few-shot LLM spam filtering (DTDR)
 
-Code and result files for the paper *Drift-Triggered Demonstration Refresh for Label-Efficient Few-Shot LLM Spam Filtering*
+Code and result files for the paper *When Does Refreshing Demonstrations Pay Off? An Empirical Study of Drift-Triggered Few-Shot LLM Spam Filtering*
 (Research Methodology, FAST National University of Computer and Emerging Sciences, Islamabad).
 
 A frozen LLM (Qwen2.5-3B-Instruct) classifies a time-ordered email stream with six labeled demonstrations in its prompt.
@@ -32,6 +32,11 @@ No email text is stored in this repository; result files contain email ids, labe
 | Controlled drift streams and detector comparison (KS, MMD, Page-Hinkley, DDM) | `synthetic_drift.py` | CPU | Table `tab:det` |
 | Second corpus CEAS-08 | `prep_ceas.py` + the runners above | GPU | Table `tab:ceas` |
 | Shorter monitoring windows | `window_size.py` | CPU | Failure analysis |
+| Full pipeline (LLM + refresh) on controlled sudden / recurring streams | `controlled_llm.py`, summary `controlled_analysis.py` | GPU / CPU | Table `tab:ctrl` |
+| Monitor multiplier from Week 0 only | `select_m_week0.py` | CPU | Setup (choice of m) |
+| Verbalizer check (first token vs complete word) | `verbalizer_check.py` | GPU | Ablations (second LLM) |
+| Prompt ensembles over demonstration sets | `prompt_ensemble.py` | CPU | Table `tab:ens` |
+| Two-stage filter vs DistilBERT on the same 50 labels | `two_stage_vs_bert.py` | CPU | Failure analysis |
 | Two-stage filter (classifier + LLM) | `two_stage.py` | CPU | Table `tab:twostage` |
 | Metrics, two-level bootstrap CIs, paired tests with Holm, McNemar, calibration | `analyze.py`, `analyze_revision.py` | CPU | Tables `tab:ci`, `tab:paired`, `tab:mcnemar`, `tab:calib` |
 | LaTeX tables and figure data | `make_latex10.py` | CPU | all tables and figures |
@@ -53,6 +58,8 @@ the kernel for each stage and lists the exact commands and seeds.
 | `trec_selection_partial/`, `trec_variants/`, `trec_phi35/`, `trec_distilbert/` | additional checks (2-3 seeds) |
 | `ceas_llm/`, `ceas_classical/`, `ceas_monitor/` | second corpus |
 | `window_size/`, `two_stage/` | CPU analyses for monitoring windows and the two-stage filter |
+| `controlled_llm/` (a = sudden, b = recurring), `trec_m2/` | full pipeline on controlled streams; TREC with m = 2 (10 seeds) |
+| `verbalizer_check/`, `prompt_ensemble/`, `select_m_week0/` | second-round checks |
 | `spamt5/`, `spamt5_sa/` | Spam-T5 reproduction |
 | `summaries/` | short per-policy summaries |
 

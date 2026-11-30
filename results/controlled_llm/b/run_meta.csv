@@ -1,0 +1,51 @@
+scenario,policy,seed,refreshes,labels_used,labels_inspected,schedule,seconds
+recurring,zs,0,0,0,0,,87.6
+recurring,static,0,0,6,8,,291.6
+recurring,oracle,0,4,30,45,5 7 9 11,187.3
+recurring,recent_R1,0,10,66,158,2 3 4 5 6 7 8 9 10 11,158.1
+recurring,dtr_m2,0,4,30,45,5 7 9 11,1.4
+recurring,even_m2,0,4,30,71,3 5 8 10,100.1
+recurring,randtrig_m2,0,4,30,51,3 5 6 11,91.3
+recurring,dtr_m8,0,4,30,45,5 7 9 11,1.3
+recurring,even_m8,0,4,30,71,3 5 8 10,1.3
+recurring,randtrig_m8,0,4,30,51,3 5 6 11,1.3
+recurring,zs,1,0,0,0,,76.5
+recurring,static,1,0,6,6,,263.9
+recurring,oracle,1,4,30,61,5 7 9 11,170.2
+recurring,recent_R1,1,10,66,118,2 3 4 5 6 7 8 9 10 11,155.3
+recurring,dtr_m2,1,4,30,61,5 7 9 11,1.3
+recurring,even_m2,1,4,30,40,3 5 8 10,93.6
+recurring,randtrig_m2,1,4,30,59,2 5 7 8,89.5
+recurring,dtr_m8,1,4,30,61,5 7 9 11,1.3
+recurring,even_m8,1,4,30,40,3 5 8 10,1.3
+recurring,randtrig_m8,1,4,30,59,2 5 7 8,1.3
+recurring,zs,2,0,0,0,,66.9
+recurring,static,2,0,6,9,,257.4
+recurring,oracle,2,4,30,55,5 7 9 11,180.5
+recurring,recent_R1,2,10,66,156,2 3 4 5 6 7 8 9 10 11,163.7
+recurring,dtr_m2,2,4,30,55,5 7 9 11,1.3
+recurring,even_m2,2,4,30,70,3 5 8 10,100.4
+recurring,randtrig_m2,2,4,30,85,2 4 7 8,122.1
+recurring,dtr_m8,2,4,30,55,5 7 9 11,1.3
+recurring,even_m8,2,4,30,70,3 5 8 10,1.3
+recurring,randtrig_m8,2,4,30,85,2 4 7 8,1.3
+recurring,zs,3,0,0,0,,65.7
+recurring,static,3,0,6,21,,289.0
+recurring,oracle,3,4,30,47,5 7 9 11,196.8
+recurring,recent_R1,3,10,66,103,2 3 4 5 6 7 8 9 10 11,160.3
+recurring,dtr_m2,3,4,30,47,5 7 9 11,1.4
+recurring,even_m2,3,4,30,61,3 5 8 10,95.8
+recurring,randtrig_m2,3,4,30,49,4 5 7 9,27.0
+recurring,dtr_m8,3,4,30,47,5 7 9 11,1.3
+recurring,even_m8,3,4,30,61,3 5 8 10,1.3
+recurring,randtrig_m8,3,4,30,49,4 5 7 9,1.3
+recurring,zs,4,0,0,0,,57.1
+recurring,static,4,0,6,11,,286.0
+recurring,oracle,4,4,30,67,5 7 9 11,184.7
+recurring,recent_R1,4,10,66,163,2 3 4 5 6 7 8 9 10 11,156.1
+recurring,dtr_m2,4,4,30,67,5 7 9 11,1.3
+recurring,even_m2,4,4,30,70,3 5 8 10,97.8
+recurring,randtrig_m2,4,4,30,82,3 4 5 8,49.2
+recurring,dtr_m8,4,4,30,67,5 7 9 11,1.3
+recurring,even_m8,4,4,30,70,3 5 8 10,1.3
+recurring,randtrig_m8,4,4,30,82,3 4 5 8,1.3

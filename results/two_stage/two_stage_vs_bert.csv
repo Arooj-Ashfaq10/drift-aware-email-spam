@@ -1,0 +1,6 @@
+method,to_llm,hm,sm,err,err_sd,roca
+"LLM only (static, 6 labels)",100.0,7.82,21.52,14.67,1.45,6.19
+"Classifier only (TF-IDF LR, 50)",0.0,6.12,18.0,12.06,0.41,4.1
+DistilBERT (50),0.0,6.85,15.09,10.97,1.05,3.01
+Two-stage (20% of Week 0 to LLM),27.48,3.39,14.48,8.94,1.17,
+Two-stage (30% of Week 0 to LLM),43.97,3.52,14.61,9.06,1.71,
