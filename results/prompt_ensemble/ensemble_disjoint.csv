@@ -1,0 +1,14 @@
+,0
+static_single,6.473
+static_single_sd,2.275
+static_3prompt_disjoint,4.988
+static_3prompt_sd,0.602
+dtr_m6_single,6.212
+dtr_m6_sd,0.917
+n_triples,6.0
+n_static,20.0
+n_dtr,20.0
+delta,-1.224
+lo,-2.11
+hi,-0.242
+p,0.011

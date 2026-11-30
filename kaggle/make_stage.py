@@ -43,6 +43,13 @@ STAGES = {
         "python verbalizer_check.py --parsed $P --out $O/verbalizer_check --models microsoft/Phi-3.5-mini-instruct Qwen/Qwen2.5-3B-Instruct --seeds 0 1 2",
         "python controlled_llm.py --parsed $P --out $O/controlled_llm --no_4bit --scenarios recurring --seeds 0 1 2 3 4 --mults 2 8",
     ]),
+    "ctrl_c": (True, [
+        "python controlled_llm.py --parsed $P --out $O/controlled_llm --no_4bit --scenarios sudden --seeds 5 6 7 8 9 --mults 2 8",
+        "python run_email_drift.py --parsed $P --out $O/trec_extra --no_4bit --only static dtr_m6 --seeds 10 11 12 13 14 15 16 17 18 19",
+    ]),
+    "ctrl_d": (True, [
+        "python controlled_llm.py --parsed $P --out $O/controlled_llm --no_4bit --scenarios recurring --seeds 5 6 7 8 9 --mults 2 8",
+    ]),
 
 }
 

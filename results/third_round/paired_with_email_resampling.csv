@@ -1,0 +1,5 @@
+comparison,delta,lo,hi,p
+dtr_m8 vs static,0.105,-1.035,1.081,0.874
+dtr_m8 vs recent_even1_m8,-0.443,-1.614,0.745,0.476
+dtr_m8 vs active_even1_m8,-0.172,-1.468,1.061,0.764
+static vs zs,-8.208,-11.883,-4.521,0.0

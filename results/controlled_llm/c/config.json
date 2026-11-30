@@ -1,0 +1,25 @@
+{
+  "parsed": "/kaggle/input/datasets/aroojashfaq/trec07p-drift/trec07p_parsed.csv",
+  "out": "/kaggle/working/out/controlled_llm",
+  "backend": "hf",
+  "model": "Qwen/Qwen2.5-3B-Instruct",
+  "no_4bit": true,
+  "batch_size": 8,
+  "scenarios": [
+    "sudden"
+  ],
+  "seeds": [
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "mults": [
+    2.0,
+    8.0
+  ],
+  "k": 6,
+  "n_per_period": 800,
+  "eval_per_class": 50
+}

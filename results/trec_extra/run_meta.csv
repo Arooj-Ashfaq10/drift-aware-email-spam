@@ -1,0 +1,21 @@
+policy,seed,refreshes,labels_used,labels_inspected,schedule,k,prompt_variant,eval_mode,model,seconds,ms_per_email_uncached,tokens_total,peak_gpu_gb
+static,10,0,6,20,,6,0,balanced,Qwen/Qwen2.5-3B-Instruct,346.8,296.4,874337,4.8
+static,11,0,6,13,,6,0,balanced,Qwen/Qwen2.5-3B-Instruct,337.8,292.6,1725394,4.8
+static,12,0,6,8,,6,0,balanced,Qwen/Qwen2.5-3B-Instruct,328.6,288.7,2552007,4.8
+static,13,0,6,6,,6,0,balanced,Qwen/Qwen2.5-3B-Instruct,334.4,288.0,3394916,4.8
+static,14,0,6,6,,6,0,balanced,Qwen/Qwen2.5-3B-Instruct,336.5,287.9,4242481,4.8
+static,15,0,6,10,,6,0,balanced,Qwen/Qwen2.5-3B-Instruct,351.3,290.0,5127294,4.82
+static,16,0,6,11,,6,0,balanced,Qwen/Qwen2.5-3B-Instruct,335.9,289.6,5973695,4.82
+static,17,0,6,15,,6,0,balanced,Qwen/Qwen2.5-3B-Instruct,300.5,285.5,6723484,4.82
+static,18,0,6,8,,6,0,balanced,Qwen/Qwen2.5-3B-Instruct,376.9,289.6,7671153,4.95
+static,19,0,6,6,,6,0,balanced,Qwen/Qwen2.5-3B-Instruct,312.6,287.3,8448878,4.95
+dtr_m6,10,2,18,41,2 6,6,0,balanced,Qwen/Qwen2.5-3B-Instruct,292.6,287.8,9180280,4.95
+dtr_m6,11,2,18,31,2 6,6,0,balanced,Qwen/Qwen2.5-3B-Instruct,297.4,288.5,9923302,4.95
+dtr_m6,12,2,18,20,2 6,6,0,balanced,Qwen/Qwen2.5-3B-Instruct,306.6,289.8,10690224,4.95
+dtr_m6,13,2,18,20,2 6,6,0,balanced,Qwen/Qwen2.5-3B-Instruct,285.1,289.6,11403956,4.95
+dtr_m6,14,2,18,20,2 6,6,0,balanced,Qwen/Qwen2.5-3B-Instruct,297.3,290.1,12147478,4.95
+dtr_m6,15,2,18,24,2 6,6,0,balanced,Qwen/Qwen2.5-3B-Instruct,292.4,290.2,12878090,4.95
+dtr_m6,16,2,18,25,2 6,6,0,balanced,Qwen/Qwen2.5-3B-Instruct,287.5,290.1,13598112,4.95
+dtr_m6,17,2,18,34,2 6,6,0,balanced,Qwen/Qwen2.5-3B-Instruct,310.7,291.2,14374844,4.95
+dtr_m6,18,2,18,25,2 6,6,0,balanced,Qwen/Qwen2.5-3B-Instruct,328.9,293.1,15196106,4.95
+dtr_m6,19,2,18,21,2 6,6,0,balanced,Qwen/Qwen2.5-3B-Instruct,314.0,294.1,15972568,4.95

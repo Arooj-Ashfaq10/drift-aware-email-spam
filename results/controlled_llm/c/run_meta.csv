@@ -1,0 +1,51 @@
+scenario,policy,seed,refreshes,labels_used,labels_inspected,schedule,seconds
+sudden,zs,5,0,0,0,,93.0
+sudden,static,5,0,6,19,,321.4
+sudden,oracle,5,1,12,26,4,214.9
+sudden,recent_R1,5,10,66,123,2 3 4 5 6 7 8 9 10 11,263.4
+sudden,dtr_m2,5,1,12,26,4,0.5
+sudden,even_m2,5,1,12,28,7,108.9
+sudden,randtrig_m2,5,1,12,28,5,165.9
+sudden,dtr_m8,5,1,12,26,4,0.5
+sudden,even_m8,5,1,12,28,7,0.5
+sudden,randtrig_m8,5,1,12,28,5,0.5
+sudden,zs,6,0,0,0,,98.5
+sudden,static,6,0,6,17,,355.4
+sudden,oracle,6,1,12,23,4,220.0
+sudden,recent_R1,6,10,66,123,2 3 4 5 6 7 8 9 10 11,264.1
+sudden,dtr_m2,6,1,12,23,4,0.5
+sudden,even_m2,6,1,12,24,7,125.2
+sudden,randtrig_m2,6,1,12,24,5,136.6
+sudden,dtr_m8,6,1,12,23,4,0.5
+sudden,even_m8,6,1,12,24,7,0.5
+sudden,randtrig_m8,6,1,12,24,5,0.5
+sudden,zs,7,0,0,0,,95.7
+sudden,static,7,0,6,10,,303.3
+sudden,oracle,7,1,12,18,4,241.5
+sudden,recent_R1,7,10,66,107,2 3 4 5 6 7 8 9 10 11,268.2
+sudden,dtr_m2,7,1,12,18,4,0.5
+sudden,even_m2,7,1,12,16,7,118.8
+sudden,randtrig_m2,7,1,12,19,3,204.2
+sudden,dtr_m8,7,1,12,18,4,0.5
+sudden,even_m8,7,1,12,16,7,0.5
+sudden,randtrig_m8,7,1,12,19,3,0.5
+sudden,zs,8,0,0,0,,88.2
+sudden,static,8,0,6,11,,333.0
+sudden,oracle,8,1,12,17,4,223.5
+sudden,recent_R1,8,10,66,80,2 3 4 5 6 7 8 9 10 11,280.6
+sudden,dtr_m2,8,1,12,17,4,0.5
+sudden,even_m2,8,1,12,19,7,101.3
+sudden,randtrig_m2,8,1,12,17,6,177.2
+sudden,dtr_m8,8,1,12,17,4,0.5
+sudden,even_m8,8,1,12,19,7,0.5
+sudden,randtrig_m8,8,1,12,17,6,0.5
+sudden,zs,9,0,0,0,,88.0
+sudden,static,9,0,6,17,,352.5
+sudden,oracle,9,1,12,25,4,218.5
+sudden,recent_R1,9,10,66,107,2 3 4 5 6 7 8 9 10 11,266.7
+sudden,dtr_m2,9,1,12,25,4,0.5
+sudden,even_m2,9,1,12,25,7,98.9
+sudden,randtrig_m2,9,1,12,23,9,53.4
+sudden,dtr_m8,9,1,12,25,4,0.5
+sudden,even_m8,9,1,12,25,7,0.5
+sudden,randtrig_m8,9,1,12,23,9,0.5
