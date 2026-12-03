@@ -1,6 +1,6 @@
-# When does refreshing demonstrations pay off? Drift-triggered few-shot LLM spam filtering (DTDR)
+# When refreshing demonstrations pays off: drift-triggered few-shot LLM spam filtering (DTDR)
 
-Code and result files for the paper *When Does Refreshing Demonstrations Pay Off? An Empirical Study of Drift-Triggered Few-Shot LLM Spam Filtering*
+Code and result files for the paper *When Refreshing Demonstrations Pays Off: An Empirical Study of Drift-Triggered Few-Shot LLM Spam Filtering*
 (Research Methodology, FAST National University of Computer and Emerging Sciences, Islamabad).
 
 A frozen LLM (Qwen2.5-3B-Instruct) classifies a time-ordered email stream with six labeled demonstrations in its prompt.
