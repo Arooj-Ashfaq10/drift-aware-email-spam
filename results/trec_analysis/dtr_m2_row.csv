@@ -1,0 +1,2 @@
+policy,seeds,f1_mean,hm_mean,sm_mean,roca_mean,f1_std,hm_std,sm_std,roca_std,ci_lo,ci_hi,refreshes,labels_used,labels_inspected
+dtr_m2,10,85.920917,22.090909,8.109091,6.588264,1.618906,5.226372,1.858542,0.853891,5.273613,7.730274,9.0,60.0,100.2

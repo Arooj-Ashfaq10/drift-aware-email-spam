@@ -23,12 +23,12 @@ LLM_POLICIES = None  # derived from the data (every policy not starting with clf
 
 
 def make_pairs(names, meta, m_primary="8"):
-    """Primary (pre-declared): DTDR(m) vs static, vs the equal-budget even schedule, vs fixed refresh after Week 1,
+    """Pre-stated family: H1 (static vs zero-shot) and DTDR(m) vs static, vs the equal-budget even schedule, vs fixed refresh after Week 1,
     vs uncertainty (active) selection at the same budget. Exploratory: the remaining paired comparisons that exist."""
     d = f"dtr_m{m_primary}"; n = int(meta.loc[meta.policy == d, "refreshes"].iloc[0]) if d in set(meta.policy) else None
     cand = [(d, "static"), (d, f"recent_even{n}_m{m_primary}"), (d, f"recent_even{n}"), (d, "fixed_w1"), (d, f"active_even{n}_m{m_primary}")]
-    primary = [(x, y) for x, y in cand if x in names and y in names]
-    exp = [("static", "zs"), ("recent_R1", "random_R1"), ("recent_R3", "random_R3"), ("recent_R1", "static"), ("random_R1", "static"),
+    primary = [(x, y) for x, y in [("static", "zs")] + cand if x in names and y in names]   # H1 + the four DTDR comparisons
+    exp = [("recent_R1", "random_R1"), ("recent_R3", "random_R3"), ("recent_R1", "static"), ("random_R1", "static"),
            ("clf_static_b50", "static")]
     exp += [(x, "static") for x in sorted(names) if x.startswith(("dtr_", "randtrig_", "active_", "sel_")) and x != d]
     return primary, [(x, y) for x, y in exp if x in names and y in names and (x, y) not in primary]
@@ -54,8 +54,14 @@ ROCA = lambda y, s, p: one_minus_roca_pct(y, s)
 F1 = lambda y, s, p: 100 * metrics(y, p)["f1"]
 
 
-def two_level_ci(B, pol, n_boot, rng):
-    bl = B[pol]; seeds = sorted(bl); weeks = sorted(bl[seeds[0]]); res = {}
+def _rng(rng):
+    """Every CI and every test gets its own generator (an int seed), so results do not depend on the order of the calls
+    and policies with identical predictions get identical intervals."""
+    return rng if isinstance(rng, np.random.Generator) else np.random.default_rng(rng)
+
+
+def two_level_ci(B, pol, n_boot, rng=0):
+    rng = _rng(rng); bl = B[pol]; seeds = sorted(bl); weeks = sorted(bl[seeds[0]]); res = {}
     for name, fn in (("roca", ROCA), ("f1", F1)):
         point = pooled(bl, seeds, weeks, fn); bs = []
         for _ in range(n_boot):
@@ -65,11 +71,12 @@ def two_level_ci(B, pol, n_boot, rng):
     return res
 
 
-def paired_roca(B, a, b, n_boot, rng):
+def paired_roca(B, a, b, n_boot, rng=0):
     """Paired bootstrap of mean (1-ROCA)% difference A - B. Seeds are paired by seed id (same evaluation emails);
     a deterministic single-run policy is paired with every seed of the other policy. Weeks are resampled as blocks."""
-    sa, sb = sorted(B[a]), sorted(B[b])
-    pairs = [(x, x) for x in sa if x in sb] or [(x, y) for x in sa for y in sb]
+    rng = _rng(rng); sa, sb = sorted(B[a]), sorted(B[b])
+    if len(sa) == 1 or len(sb) == 1: pairs = [(x, y) for x in sa for y in sb]   # single run vs every seed of the other policy
+    else: pairs = [(x, x) for x in sa if x in sb]
     weeks = sorted(B[a][sa[0]])
     diff = lambda pp, ww: np.mean([pooled(B[a], [x], ww, ROCA) - pooled(B[b], [y], ww, ROCA) for x, y in pp])
     point = diff(pairs, weeks); bs = []
@@ -119,17 +126,17 @@ def main():
     # 1. two-level bootstrap CIs (comments 44, 45)
     rows = []
     for pol in pols:
-        r = two_level_ci(B, pol, a.n_boot, rng)
+        r = two_level_ci(B, pol, a.n_boot, 0)
         rows.append(dict(policy=pol, n_seeds=len(B[pol]), roca=r["roca"][0], roca_lo=r["roca"][1], roca_hi=r["roca"][2],
                          f1=r["f1"][0], f1_lo=r["f1"][1], f1_hi=r["f1"][2]))
-    CI = pd.DataFrame(rows).round(3); CI.to_csv(os.path.join(a.out, "ci_two_level.csv"), index=False); print(CI.to_string(), "\n")
+    CI = pd.DataFrame(rows).round(6); CI.to_csv(os.path.join(a.out, "ci_two_level.csv"), index=False); print(CI.to_string(), "\n")
 
     # 2. paired (1-ROCA)% tests, Holm on the 4 pre-declared primary comparisons (comments 43, 46, 47)
     rows = []
     PRIMARY, EXPLORATORY = make_pairs(set(B), M, a.primary_m)
     for fam, pairs in (("primary", PRIMARY), ("exploratory", EXPLORATORY)):
         for x, y in pairs:
-            d, lo, hi, p = paired_roca(B, x, y, a.n_boot, rng)
+            d, lo, hi, p = paired_roca(B, x, y, a.n_boot, 0)
             rows.append(dict(family=fam, A=x, B=y, delta_roca=d, lo=lo, hi=hi, p=p))
     T = pd.DataFrame(rows)
     for fam in ("primary", "exploratory"):

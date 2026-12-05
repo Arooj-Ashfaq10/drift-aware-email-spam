@@ -34,7 +34,7 @@ for pol in ["hur_zs", "hur_fixed_k5", "hur_fixed_k15", "hur_dtr_m8_k15", "hur_dt
     E = P[(P.policy == pol) & (P.period >= 1)]; per = []
     for s, g in E.groupby("seed"):
         m = metrics(g.y, g.pred); per.append(dict(roca=one_minus_roca_pct(g.y, g.score), f1=100 * m["f1"], hm=100 * m["fpr"], sm=100 * m["fnr"]))
-    per = pd.DataFrame(per); ci = two_level_ci(B, pol, a.n_boot, rng)["roca"]
+    per = pd.DataFrame(per); ci = two_level_ci(B, pol, a.n_boot, 0)["roca"]
     r = dict(policy=pol, seeds=len(per), **{f"{c}_mean": per[c].mean() for c in per}, **{f"{c}_std": per[c].std() for c in per}, ci_lo=ci[1], ci_hi=ci[2])
     if pol.startswith("hur_"):
         q = R[R.policy == pol]; r.update(roca_spamscore_mean=q.roca_json.mean(), roca_spamscore_std=q.roca_json.std(),
@@ -47,7 +47,7 @@ pairs = [("hur_dtr_m8_k15", "hur_fixed_k15"), ("hur_dtr_m6_k15", "hur_fixed_k15"
 expl = [("hur_fixed_k15", "hur_fixed_k5"), ("hur_fixed_k15", "hur_zs"), ("hur_zs", "zs"), ("hur_zs", "static"), ("hur_fixed_k15", "static"), ("hur_dtr_m8_k15", "dtr_m8")]
 out = []
 for fam, pp in (("primary", pairs), ("exploratory", expl)):
-    res = [(x, y, *paired_roca(B, x, y, a.n_boot, rng)) for x, y in pp]
+    res = [(x, y, *paired_roca(B, x, y, a.n_boot, 0)) for x, y in pp]
     adj = holm(np.array([r[5] for r in res]))
     out += [dict(family=fam, a=x, b=y, delta=d, lo=lo, hi=hi, p=p, p_holm=h) for (x, y, d, lo, hi, p), h in zip(res, adj)]
 D = pd.DataFrame(out); D.round(6).to_csv(os.path.join(a.out, "trec_hur_paired.csv"), index=False); print(D.round(3).to_string())

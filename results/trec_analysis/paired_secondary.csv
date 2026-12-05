@@ -1,0 +1,9 @@
+family,A,B,delta_roca,lo,hi,p,p_holm
+secondary,dtr_m6,recent_even2_m6,-0.4027,-1.5434,0.6628,0.546,1.0
+secondary,dtr_m8,recent_R1,-0.8705,-1.6798,0.1712,0.104,0.6
+secondary,dtr_m6,recent_R1,-0.758,-1.6132,0.0929,0.082,0.574
+secondary,dtr_m8,randtrig_m8,-0.6943,-1.9682,0.5508,0.322,0.966
+secondary,dtr_m8,dtr_noreset_m8,-0.8705,-1.6798,0.1712,0.104,0.6
+secondary,dtr_m8,dtr_guard_m8,-0.7668,-1.809,0.1439,0.1,0.6
+secondary,dtr_m6,randtrig_m6,-0.1931,-1.1509,0.7534,0.704,1.0
+secondary,inc_sgd_b50,static,-2.836,-4.3487,-1.5795,0.001,0.008

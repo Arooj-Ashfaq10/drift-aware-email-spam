@@ -51,6 +51,7 @@ No email or SMS text is stored in this repository; result files contain email id
 | Base-paper reproduction on English SMS (Hur et al. 2026) | `reproduce_hur.py --stage sms_ml sms_llm` | CPU / GPU | Table `tab:hur` |
 | Base-paper prompt on TREC 2007 (fixed, DTDR-refreshed, weekly) | `reproduce_hur.py --stage trec` | GPU | Table `tab:main`, bottom block |
 | Base-paper analysis (summaries, two-level CIs, paired tests with Holm) | `analyze_hur.py` | CPU | Sec. 4.3-4.4 |
+| Ablation/budget paired tests and the m = 2 row (single-run policies paired with every seed; one bootstrap generator per CI and test) | `analyze_extra.py` | CPU | Tables `tab:main`, `tab:paired` |
 | Spam-T5 reproduction (additional reference) | `reproduce_spamt5.py` (`colab_email.ipynb`) | GPU | Sec. 4.3 (text) |
 
 All GPU runs were executed as Kaggle script kernels on an NVIDIA T4 (FP16, `--no_4bit`); `kaggle/make_stage.py` builds

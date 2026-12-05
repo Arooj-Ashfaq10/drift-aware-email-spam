@@ -62,7 +62,7 @@ def main():
     for x, y in (("dtr_m6", "recent_even2_m6"), ("dtr_m8", "recent_R1"), ("dtr_m6", "recent_R1"), ("dtr_m8", "randtrig_m8"), ("dtr_m8", "dtr_noreset_m8"),
                  ("dtr_m8", "dtr_guard_m8"), ("dtr_m6", "randtrig_m6"), ("inc_sgd_b50", "static")):
         if x in B and y in B:
-            d, lo, hi, p = paired_roca(B, x, y, 1000, rng); extra.append(dict(family="secondary", A=x, B=y, delta_roca=d, lo=lo, hi=hi, p=p))
+            d, lo, hi, p = paired_roca(B, x, y, 1000, 0); extra.append(dict(family="secondary", A=x, B=y, delta_roca=d, lo=lo, hi=hi, p=p))
     E = pd.DataFrame(extra); E["p_holm"] = holm(E.p.to_numpy()); T = pd.concat([T, E]); T.to_csv(os.path.join(a.out, "paired_all.csv"), index=False)
     def fp(p): return "$<0.001$" if p < 0.001 else f"{p:.3f}"
     lines = []
