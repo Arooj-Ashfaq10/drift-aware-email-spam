@@ -1,0 +1,19 @@
+{
+ "stage": [
+  "sms_ml"
+ ],
+ "out": "/kaggle/working/out/hur_sms",
+ "parsed": null,
+ "model": "Qwen/Qwen2.5-3B-Instruct",
+ "batch": 16,
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "only": null,
+ "limit": 0,
+ "cache": "sms_data"
+}

@@ -51,7 +51,19 @@ STAGES = {
         "python controlled_llm.py --parsed $P --out $O/controlled_llm --no_4bit --scenarios recurring --seeds 5 6 7 8 9 --mults 2 8",
     ]),
 
+    # base-paper reproduction (Hur et al. 2026); the first command is a smoke test on a few messages
+    "hur_sms": (True, [
+        "python reproduce_hur.py --stage sms_llm --out $O/smoke --seeds 0 --limit 4",
+        "python reproduce_hur.py --stage sms_llm --out $O/hur_sms --seeds 0 1 2 3 4",
+        "python reproduce_hur.py --stage sms_ml --out $O/hur_sms",
+    ]),
+    "hur_trec": (True, [
+        "python tests/check_hur_prefix.py Qwen/Qwen2.5-3B-Instruct $P",
+        "python reproduce_hur.py --stage trec --parsed $P --out $O/smoke --seeds 0 --limit 2",
+        "python reproduce_hur.py --stage trec --parsed $P --out $O/hur_trec --seeds 0 1 2 3 4 5 6 7 8 9",
+    ]),
 }
+
 
 RUNNER = r'''import glob, os, shutil, subprocess, sys, time
 src = sorted(glob.glob("/kaggle/input/**/run_email_drift.py", recursive=True), key=lambda x: "dtdr-code" not in x)

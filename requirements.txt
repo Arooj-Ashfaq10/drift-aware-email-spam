@@ -13,3 +13,6 @@ requests==2.34.2
 sentence-transformers==5.7.0
 # optional: 4-bit loading (all reported runs use --no_4bit, i.e. FP16)
 # bitsandbytes
+# only for the base-paper reproduction (reproduce_hur.py); versions of the Kaggle image, not pinned
+xgboost
+nltk

@@ -5,8 +5,13 @@ Code and result files for the paper *When Refreshing Demonstrations Pays Off: An
 
 A frozen LLM (Qwen2.5-3B-Instruct) classifies a time-ordered email stream with six labeled demonstrations in its prompt.
 A label-free character n-gram monitor watches the unlabeled emails of each week and buys six new labeled demonstrations
-only when the input distribution moves more than `m` times the Week-0 noise floor. Base paper: Spam-T5
-(Labonne & Moran, arXiv:2304.01238), reproduced independently in `reproduce_spamt5.py`.
+only when the input distribution moves more than `m` times the Week-0 noise floor.
+
+**Base paper:** M. Hur, S. Seo, J. Hwang, M. Min, "Are large language models effective for detecting spam messages?",
+*International Journal of Information Security* 25(4), 127 (2026), doi:10.1007/s10207-026-01283-5.
+`reproduce_hur.py` reproduces its English SMS experiments (classical baselines, 0/5/10/15-shot prompting, the fixed-example
+drift test) and applies its prompt, with fixed and refreshed examples, to the TREC 2007 stream; `analyze_hur.py` builds the
+numbers in the paper. Spam-T5 (Labonne & Moran, arXiv:2304.01238) is kept as an additional reference in `reproduce_spamt5.py`.
 
 ## Data
 
@@ -16,7 +21,10 @@ only when the input distribution moves more than `m` times the Week-0 noise floo
 * **CEAS-08** from the curated email bundle on Zenodo (record 8339691). It is downloaded by the `ceas` stage in `kaggle/make_stage.py` and converted by
   `prep_ceas.py` (ordered by the sender `Date` header, 12 equal-count periods, because it spans only five days).
 
-No email text is stored in this repository; result files contain email ids, labels, scores and predictions only.
+* **Base-paper data (public):** the SMS Spam Collection (UCI) as the old corpus and 5,000 spam + 5,000 ham sampled from the
+  Super SMS Dataset as the new corpus. Both are downloaded by `reproduce_hur.py`.
+
+No email or SMS text is stored in this repository; result files contain email ids, labels, scores and predictions only.
 
 ## Pipeline
 
@@ -40,7 +48,10 @@ No email text is stored in this repository; result files contain email ids, labe
 | Two-stage filter (classifier + LLM) | `two_stage.py` | CPU | Table `tab:twostage` |
 | Metrics, two-level bootstrap CIs, paired tests with Holm, McNemar, calibration | `analyze.py`, `analyze_revision.py` | CPU | Tables `tab:ci`, `tab:paired`, `tab:mcnemar`, `tab:calib` |
 | LaTeX tables and figure data | `make_latex10.py` | CPU | all tables and figures |
-| Spam-T5 reproduction | `reproduce_spamt5.py` (`colab_email.ipynb`) | GPU | Table `tab:t5` |
+| Base-paper reproduction on English SMS (Hur et al. 2026) | `reproduce_hur.py --stage sms_ml sms_llm` | CPU / GPU | Table `tab:hur` |
+| Base-paper prompt on TREC 2007 (fixed, DTDR-refreshed, weekly) | `reproduce_hur.py --stage trec` | GPU | Table `tab:main`, bottom block |
+| Base-paper analysis (summaries, two-level CIs, paired tests with Holm) | `analyze_hur.py` | CPU | Sec. 4.3-4.4 |
+| Spam-T5 reproduction (additional reference) | `reproduce_spamt5.py` (`colab_email.ipynb`) | GPU | Sec. 4.3 (text) |
 
 All GPU runs were executed as Kaggle script kernels on an NVIDIA T4 (FP16, `--no_4bit`); `kaggle/make_stage.py` builds
 the kernel for each stage and lists the exact commands and seeds.
@@ -60,6 +71,9 @@ the kernel for each stage and lists the exact commands and seeds.
 | `window_size/`, `two_stage/` | CPU analyses for monitoring windows and the two-stage filter |
 | `controlled_llm/` (a = sudden, b = recurring), `trec_m2/` | full pipeline on controlled streams; TREC with m = 2 (10 seeds) |
 | `verbalizer_check/`, `prompt_ensemble/`, `select_m_week0/` | second-round checks |
+| `hur_sms/` | base-paper reproduction on English SMS (5 seeds; ML baselines one run) |
+| `hur_trec/` | base-paper prompt on the TREC 2007 evaluation emails (10 seeds) |
+| `hur_analysis/` | tables and paired tests for the base-paper results |
 | `spamt5/`, `spamt5_sa/` | Spam-T5 reproduction |
 | `summaries/` | short per-policy summaries |
 

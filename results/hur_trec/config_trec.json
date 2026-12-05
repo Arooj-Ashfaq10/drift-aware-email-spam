@@ -1,0 +1,24 @@
+{
+ "stage": [
+  "trec"
+ ],
+ "out": "/kaggle/working/out/hur_trec",
+ "parsed": "/kaggle/input/trec07p-drift/trec07p_parsed.csv",
+ "model": "Qwen/Qwen2.5-3B-Instruct",
+ "batch": 16,
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9
+ ],
+ "only": null,
+ "limit": 0,
+ "cache": "sms_data"
+}

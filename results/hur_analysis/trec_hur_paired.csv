@@ -1,0 +1,11 @@
+family,a,b,delta,lo,hi,p,p_holm
+primary,hur_dtr_m8_k15,hur_fixed_k15,-2.656165,-7.02801,0.925888,0.176,0.528
+primary,hur_dtr_m6_k15,hur_fixed_k15,2.358083,-3.581018,7.92426,0.488,0.552
+primary,hur_weekly_k15,hur_fixed_k15,2.952612,-2.194249,7.705536,0.276,0.552
+primary,hur_dtr_m8_k15,hur_weekly_k15,-5.608777,-9.342692,-1.891146,0.001,0.004
+exploratory,hur_fixed_k15,hur_fixed_k5,-3.32886,-8.289848,0.610894,0.118,0.236
+exploratory,hur_fixed_k15,hur_zs,2.108926,0.817132,3.296256,0.001,0.006
+exploratory,hur_zs,zs,-9.416364,-11.296736,-7.563252,0.001,0.006
+exploratory,hur_zs,static,-2.216694,-4.387988,-0.259463,0.02,0.06
+exploratory,hur_fixed_k15,static,3.907256,0.781459,8.149349,0.008,0.032
+exploratory,hur_dtr_m8_k15,dtr_m8,1.146545,-1.349963,3.910964,0.382,0.382
